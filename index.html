@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🎓 EduPlayMax - Aprendizaje por Capítulos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<div class="app-wrapper">
+    <!-- SIDEBAR: TOMOS -->
+    <aside class="tomos-sidebar">
+        <div class="logo-area">
+            <div class="logo-icon"><i class="fas fa-rocket"></i></div>
+            <div class="logo-text">
+                <h2>Vídeo</h2>
+                <h2>Autoaprendizaje</h2>
+                <p>✨ Aprende Jugando ✨</p>
+            </div>
+        </div>
+        <div class="tomos-list" id="tomosListSidebar"></div>
+        <div class="sidebar-footer">
+            <div class="stats-info"><i class="fas fa-chart-line"></i> <span id="totalVideosCount">0</span> videos</div>
+            <div class="stats-info"><i class="fas fa-clipboard-list"></i> <span id="totalFormsCount">0</span> evaluaciones</div>
+        </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+        <!-- REPRODUCTOR -->
+        <div class="hero-player">
+            <video id="mainVideo" controls poster="https://placehold.co/1200x600/667eea/FFFFFF?text=EduPlayMax">
+                <source src="">
+            </video>
+            <div class="player-info">
+                <div class="video-meta">
+                    <span class="course-badge" id="currentCourseBadge">🎓 Curso</span>
+                    <span class="chapter-badge" id="currentChapterBadge">📖 Capítulo</span>
+                    <h3 id="currentVideoTitle">🎬 ¡Bienvenido!</h3>
+                </div>
+                <p id="currentVideoDesc">Selecciona un TOMO, luego un curso y un capítulo.</p>
+                <div class="progress-indicator" id="progressIndicator"></div>
+            </div>
+        </div>
+
+        <!-- CABECERA DEL TOMO -->
+        <div class="tomo-header">
+            <h2 id="tomoActualDisplay"><i class="fas fa-crown"></i> Cargando...</h2>
+            <div class="tomo-stats">
+                <div class="badge" id="capCountDisplay">0 cursos</div>
+                <div class="badge" id="videosCountDisplay">0 videos</div>
+            </div>
+        </div>
+
+        <!-- SELECTOR DE CURSOS (PESTAÑAS PRINCIPALES) -->
+        <div class="cursos-header">
+            <div class="cursos-tabs" id="cursosTabs"></div>
+        </div>
+
+        <!-- CONTENEDOR DEL CURSO ACTIVO (CON SUS CAPÍTULOS Y FORMULARIOS) -->
+        <div id="cursoActivoContainer"></div>
+    </main>
+</div>
+
+<!-- MODAL PARA FORMULARIOS -->
+<div id="formModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <i class="fas fa-poll"></i>
+            <h2>📋 Evaluación del Capítulo</h2>
+            <span class="close-modal">&times;</span>
+        </div>
+        <div id="modalFormContainer"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
